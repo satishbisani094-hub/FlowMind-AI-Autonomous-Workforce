@@ -15,12 +15,59 @@ import {
   BarChart2,
   FileSearch,
   MessageSquareText,
-  Workflow
+  Workflow,
+  ShoppingBag,
+  FileSpreadsheet,
+  UserPlus,
+  Calendar
 } from 'lucide-react';
 
 export default function LandingPage() {
   const navigate = useNavigate();
   const { startDemoWorkflow } = useWorkflow();
+
+  const useCases = [
+    {
+      id: 'leave',
+      title: 'Employee Leave Requests',
+      prompt: '"Process John Doe\'s 4-day leave request."',
+      icon: Calendar,
+      color: 'text-amber-400',
+      description: 'Autonomously checks leave balances, evaluates corporate policy, requests manager sign-off if >3 days, updates database, and dispatches notifications.'
+    },
+    {
+      id: 'procurement',
+      title: 'Purchase & Procurement',
+      prompt: '"Marketing needs 10 M3 MacBooks ($18,500 total)."',
+      icon: ShoppingBag,
+      color: 'text-blue-400',
+      description: 'Parses item quotes, checks quarterly department budget remaining, flags high-value purchases for Finance Director sign-off, and creates PO tickets.'
+    },
+    {
+      id: 'complaint',
+      title: 'Customer Complaint SLA',
+      prompt: '"Customer reports order #ORD-9982 missing past delivery window."',
+      icon: AlertTriangle,
+      color: 'text-rose-400',
+      description: 'Traces logistics carrier status, identifies sorting hub delays, issues express replacement orders, and generates personalized apology vouchers.'
+    },
+    {
+      id: 'invoice',
+      title: 'Invoice Processing & OCR',
+      prompt: '"Process invoice INV-2026-904 from Acme Solutions for $18,500."',
+      icon: FileSpreadsheet,
+      color: 'text-emerald-400',
+      description: 'Parses PDF invoice line items, checks duplicate invoice registry to prevent double payments, and schedules accounts payable transactions.'
+    },
+    {
+      id: 'onboarding',
+      title: 'Employee Onboarding',
+      prompt: '"Create onboarding workflow for new engineer Sarah Connor."',
+      icon: UserPlus,
+      color: 'text-purple-400',
+      description: 'Generates IT hardware setup checklists, assigns department tasks, sends welcome emails, and audits completion progress.'
+    }
+  ];
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-blue-500 selection:text-white">
@@ -134,37 +181,70 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Problem & Solution Grid */}
-      <section id="problem" className="py-20 px-6 bg-slate-900/40 border-y border-slate-800/60">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12">
-          {/* Problem */}
-          <div className="p-8 rounded-2xl bg-rose-950/10 border border-rose-900/30 space-y-4">
+      {/* Problem Section */}
+      <section id="problem" className="py-20 px-6 bg-slate-900/40 border-y border-slate-800/60 scroll-mt-20">
+        <div className="max-w-6xl mx-auto space-y-8">
+          <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 text-rose-400 text-xs font-mono">
               <AlertTriangle className="w-3.5 h-3.5" />
               <span>The Operational Bottleneck</span>
             </div>
-            <h2 className="text-2xl font-bold text-slate-100">Manual, Fragmented Workflows</h2>
+            <h2 className="text-3xl font-extrabold text-slate-100">Why Traditional Enterprise Workflows Fail</h2>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Businesses lose thousands of hours coordinating across emails, spreadsheets, and legacy tools. Human review, delayed approvals, duplicate data entry, and unverified execution cause severe delays and operational risk.
+              Businesses lose thousands of hours manually reviewing requests, checking spreadsheets, emailing back-and-forth for approvals, and manually updating database records.
             </p>
           </div>
 
-          {/* Solution */}
-          <div className="p-8 rounded-2xl bg-emerald-950/10 border border-emerald-900/30 space-y-4">
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="p-6 rounded-2xl bg-rose-950/10 border border-rose-900/30 space-y-2">
+              <h3 className="font-bold text-sm text-rose-300">Manual Coordination Delays</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">Simple leave requests or purchase orders take days to route between managers, finance, and HR.</p>
+            </div>
+            <div className="p-6 rounded-2xl bg-rose-950/10 border border-rose-900/30 space-y-2">
+              <h3 className="font-bold text-sm text-rose-300">Inconsistent Decisions</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">Without automated policy checking, threshold rules are applied inconsistently leading to compliance errors.</p>
+            </div>
+            <div className="p-6 rounded-2xl bg-rose-950/10 border border-rose-900/30 space-y-2">
+              <h3 className="font-bold text-sm text-rose-300">Zero Execution Visibility</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">Lack of real-time audit trails makes tracking bottleneck departments and failure recovery impossible.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Solution Section */}
+      <section id="solution" className="py-20 px-6 scroll-mt-20">
+        <div className="max-w-6xl mx-auto space-y-8">
+          <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-mono">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>The FlowMind Solution</span>
             </div>
-            <h2 className="text-2xl font-bold text-slate-100">True Autonomous Agentic AI</h2>
+            <h2 className="text-3xl font-extrabold text-slate-100">True Autonomous Multi-Agent AI Workforce</h2>
             <p className="text-xs text-slate-400 leading-relaxed">
-              FlowMind AI breaks complex goals into multi-agent plans, calls backend database tools, evaluates policy thresholds, requests human sign-off only when necessary, and self-heals if errors are detected.
+              FlowMind AI breaks complex goals into multi-agent plans, executes backend database tools, evaluates policy rules, asks for human sign-off only when necessary, and self-heals on errors.
             </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="p-6 rounded-2xl bg-emerald-950/10 border border-emerald-900/30 space-y-2">
+              <h3 className="font-bold text-sm text-emerald-300">Autonomous Goal Decomposition</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">The Orchestrator Agent breaks plain-English goals into structured execution plans across specialized agents.</p>
+            </div>
+            <div className="p-6 rounded-2xl bg-emerald-950/10 border border-emerald-900/30 space-y-2">
+              <h3 className="font-bold text-sm text-emerald-300">Human-in-the-Loop Sign-Off</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">High-risk decisions automatically request human review with clear AI rationale, confidence, and evidence.</p>
+            </div>
+            <div className="p-6 rounded-2xl bg-emerald-950/10 border border-emerald-900/30 space-y-2">
+              <h3 className="font-bold text-sm text-emerald-300">Self-Healing & Re-Planning</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">Verification Agent audits outputs against policy; if an anomaly is found, it triggers automatic re-evaluation.</p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Multi-Agent Architecture */}
-      <section id="architecture" className="py-24 px-6">
+      <section id="architecture" className="py-24 px-6 bg-slate-900/30 border-y border-slate-800/60 scroll-mt-20">
         <div className="max-w-6xl mx-auto text-center space-y-12">
           <div>
             <span className="text-xs font-mono text-blue-400 uppercase tracking-widest">Multi-Agent Workforce</span>
@@ -188,6 +268,47 @@ export default function LandingPage() {
                   <Icon className={`w-6 h-6 ${agent.color}`} />
                   <h3 className="font-bold text-sm text-slate-100">{agent.name}</h3>
                   <p className="text-xs text-slate-400">{agent.role}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Real-World Use Cases Section */}
+      <section id="use-cases" className="py-24 px-6 scroll-mt-20">
+        <div className="max-w-6xl mx-auto space-y-12">
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <span className="text-xs font-mono text-cyan-400 uppercase tracking-widest">Enterprise Ready</span>
+            <h2 className="text-3xl font-extrabold text-slate-100">Ready-to-Use Operational Use Cases</h2>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              FlowMind AI comes pre-configured with workflow templates for common enterprise operations.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {useCases.map((uc) => {
+              const Icon = uc.icon;
+              return (
+                <div key={uc.id} className="p-6 rounded-2xl glass-panel border border-slate-800 hover:border-blue-500/40 transition-all space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center">
+                      <Icon className={`w-5 h-5 ${uc.color}`} />
+                    </div>
+                    <span className="text-[10px] font-mono text-slate-500 uppercase">Template</span>
+                  </div>
+                  <h3 className="font-bold text-sm text-slate-100">{uc.title}</h3>
+                  <div className="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800 text-[11px] font-mono text-blue-300">
+                    {uc.prompt}
+                  </div>
+                  <p className="text-xs text-slate-400 leading-relaxed">{uc.description}</p>
+                  <button
+                    onClick={() => startDemoWorkflow(navigate)}
+                    className="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-200 flex items-center justify-center gap-2 transition-all mt-2"
+                  >
+                    <span>Run Use Case</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-blue-400" />
+                  </button>
                 </div>
               );
             })}
