@@ -50,8 +50,9 @@ app.get('/api', (req, res) => {
   });
 });
 
-// API Routes
+// API Routes (Mounted under /api and root / for serverless compatibility)
 app.use('/api', routes);
+app.use('/', routes);
 
 // Central Error Handler
 app.use(errorHandler);

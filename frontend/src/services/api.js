@@ -8,6 +8,19 @@ const getHeaders = () => {
   };
 };
 
+const parseResponse = async (res) => {
+  const text = await res.text();
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    console.error('Non-JSON API Response:', text);
+    return {
+      success: false,
+      message: res.ok ? text : `Server Error (${res.status}): ${text.substring(0, 100)}`
+    };
+  }
+};
+
 export const api = {
   // Auth
   login: async (email, password) => {
@@ -16,7 +29,7 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password })
     });
-    return res.json();
+    return parseResponse(res);
   },
   register: async (email, password, fullName, role) => {
     const res = await fetch(`${API_BASE_URL}/auth/register`, {
@@ -24,22 +37,22 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password, fullName, role })
     });
-    return res.json();
+    return parseResponse(res);
   },
   getMe: async () => {
     const res = await fetch(`${API_BASE_URL}/auth/me`, { headers: getHeaders() });
-    return res.json();
+    return parseResponse(res);
   },
 
   // Workflows
   getWorkflows: async (params = {}) => {
     const query = new URLSearchParams(params).toString();
     const res = await fetch(`${API_BASE_URL}/workflows?${query}`, { headers: getHeaders() });
-    return res.json();
+    return parseResponse(res);
   },
   getWorkflowById: async (id) => {
     const res = await fetch(`${API_BASE_URL}/workflows/${id}`, { headers: getHeaders() });
-    return res.json();
+    return parseResponse(res);
   },
   createWorkflow: async (payload) => {
     const res = await fetch(`${API_BASE_URL}/workflows`, {
@@ -47,7 +60,7 @@ export const api = {
       headers: getHeaders(),
       body: JSON.stringify(payload)
     });
-    return res.json();
+    return parseResponse(res);
   },
   runWorkflow: async (id, simulateFailure = false) => {
     const res = await fetch(`${API_BASE_URL}/workflows/${id}/run`, {
@@ -55,30 +68,30 @@ export const api = {
       headers: getHeaders(),
       body: JSON.stringify({ simulateFailure })
     });
-    return res.json();
+    return parseResponse(res);
   },
   cancelWorkflow: async (id) => {
     const res = await fetch(`${API_BASE_URL}/workflows/${id}/cancel`, {
       method: 'POST',
       headers: getHeaders()
     });
-    return res.json();
+    return parseResponse(res);
   },
 
   // Agents
   getAgents: async () => {
     const res = await fetch(`${API_BASE_URL}/agents`, { headers: getHeaders() });
-    return res.json();
+    return parseResponse(res);
   },
   getAgentById: async (id) => {
     const res = await fetch(`${API_BASE_URL}/agents/${id}`, { headers: getHeaders() });
-    return res.json();
+    return parseResponse(res);
   },
 
   // Approvals
   getApprovals: async () => {
     const res = await fetch(`${API_BASE_URL}/approvals`, { headers: getHeaders() });
-    return res.json();
+    return parseResponse(res);
   },
   approveRequest: async (id, notes) => {
     const res = await fetch(`${API_BASE_URL}/approvals/${id}/approve`, {
@@ -86,7 +99,7 @@ export const api = {
       headers: getHeaders(),
       body: JSON.stringify({ notes })
     });
-    return res.json();
+    return parseResponse(res);
   },
   rejectRequest: async (id, notes) => {
     const res = await fetch(`${API_BASE_URL}/approvals/${id}/reject`, {
@@ -94,7 +107,7 @@ export const api = {
       headers: getHeaders(),
       body: JSON.stringify({ notes })
     });
-    return res.json();
+    return parseResponse(res);
   },
 
   // Document upload
@@ -109,17 +122,17 @@ export const api = {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
       body: formData
     });
-    return res.json();
+    return parseResponse(res);
   },
 
   // Analytics & Audit Logs
   getDashboardAnalytics: async () => {
     const res = await fetch(`${API_BASE_URL}/analytics/dashboard`, { headers: getHeaders() });
-    return res.json();
+    return parseResponse(res);
   },
   getAuditLogs: async (params = {}) => {
     const query = new URLSearchParams(params).toString();
     const res = await fetch(`${API_BASE_URL}/audit-logs?${query}`, { headers: getHeaders() });
-    return res.json();
+    return parseResponse(res);
   }
 };
