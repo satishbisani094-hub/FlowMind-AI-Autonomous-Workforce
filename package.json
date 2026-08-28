@@ -1,0 +1,25 @@
+{
+  "name": "flowmind-ai",
+  "version": "1.0.0",
+  "description": "Autonomous Business Workflow & Decision Agent Platform",
+  "main": "backend/src/server.js",
+  "scripts": {
+    "setup": "npm run setup:backend && npm run setup:frontend",
+    "setup:backend": "cd backend && npm install",
+    "setup:frontend": "cd frontend && npm install",
+    "start": "node backend/src/server.js",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "seed": "cd backend && node src/scripts/seed.js",
+    "test:api": "cd backend && node src/scripts/test-api.js"
+  },
+  "keywords": [
+    "agentic-ai",
+    "multi-agent",
+    "workflow-automation",
+    "gemini-api",
+    "business-decisions"
+  ],
+  "author": "FlowMind AI Team",
+  "license": "MIT"
+}
