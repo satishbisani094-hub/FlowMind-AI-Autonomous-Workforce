@@ -10,6 +10,9 @@ const errorHandler = require('./middleware/error');
 
 const app = express();
 
+// Immediately trigger DB initialization for serverless and standalone environments
+initDb().catch(err => console.error('DB Init Error:', err));
+
 // Security & Utility Middlewares
 app.use(helmet({ crossOriginResourcePolicy: false }));
 app.use(cors({
@@ -59,18 +62,14 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || env.PORT || 5001;
 
-initDb().then(() => {
-  if (require.main === module || !process.env.VERCEL) {
-    app.listen(PORT, () => {
-      console.log(`====================================================`);
-      console.log(`⚡ FlowMind AI Engine Server running on port ${PORT}`);
-      console.log(`🔗 API Base: http://localhost:${PORT}/api`);
-      console.log(`🤖 Gemini API Key Configured: ${env.GEMINI_API_KEY ? 'YES (Backend-Only)' : 'NO (Using Intelligent Fallback Engine)'}`);
-      console.log(`====================================================`);
-    });
-  }
-}).catch(err => {
-  console.error('Fatal Database Initialization Error:', err);
-});
+if (require.main === module || !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`====================================================`);
+    console.log(`⚡ FlowMind AI Engine Server running on port ${PORT}`);
+    console.log(`🔗 API Base: http://localhost:${PORT}/api`);
+    console.log(`🤖 Gemini API Key Configured: ${env.GEMINI_API_KEY ? 'YES (Backend-Only)' : 'NO (Using Intelligent Fallback Engine)'}`);
+    console.log(`====================================================`);
+  });
+}
 
 module.exports = app;
