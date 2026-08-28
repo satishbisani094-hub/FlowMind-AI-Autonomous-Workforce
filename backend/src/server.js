@@ -13,7 +13,7 @@ const app = express();
 // Security & Utility Middlewares
 app.use(helmet({ crossOriginResourcePolicy: false }));
 app.use(cors({
-  origin: [env.FRONTEND_URL, 'http://localhost:5173', 'http://localhost:3000'],
+  origin: '*',
   credentials: true
 }));
 
@@ -41,23 +41,35 @@ app.get('/', (req, res) => {
   });
 });
 
+app.get('/api', (req, res) => {
+  res.json({
+    status: 'ONLINE',
+    service: 'FlowMind AI Autonomous Engine API',
+    version: '1.0.0',
+    timestamp: new Date().toISOString()
+  });
+});
+
 // API Routes
 app.use('/api', routes);
 
 // Central Error Handler
 app.use(errorHandler);
 
-const PORT = process.env.PORT || env.PORT || 5000;
+const PORT = process.env.PORT || env.PORT || 5001;
 
 initDb().then(() => {
-  app.listen(PORT, () => {
-    console.log(`====================================================`);
-    console.log(`⚡ FlowMind AI Engine Server running on port ${PORT}`);
-    console.log(`🔗 API Base: http://localhost:${PORT}/api`);
-    console.log(`🤖 Gemini API Key Configured: ${env.GEMINI_API_KEY ? 'YES (Backend-Only)' : 'NO (Using Intelligent Fallback Engine)'}`);
-    console.log(`====================================================`);
-  });
+  if (require.main === module || !process.env.VERCEL) {
+    app.listen(PORT, () => {
+      console.log(`====================================================`);
+      console.log(`⚡ FlowMind AI Engine Server running on port ${PORT}`);
+      console.log(`🔗 API Base: http://localhost:${PORT}/api`);
+      console.log(`🤖 Gemini API Key Configured: ${env.GEMINI_API_KEY ? 'YES (Backend-Only)' : 'NO (Using Intelligent Fallback Engine)'}`);
+      console.log(`====================================================`);
+    });
+  }
 }).catch(err => {
   console.error('Fatal Database Initialization Error:', err);
-  process.exit(1);
 });
+
+module.exports = app;
